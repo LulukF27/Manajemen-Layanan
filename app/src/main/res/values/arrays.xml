@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="status_options">
+        <item>Semua Status</item>
+        <item>Pengajuan</item>
+        <item>Progress</item>
+        <item>Selesai</item>
+    </string-array>
+
+    <string-array name="entries_options">
+        <item>Show 5 entries</item>
+        <item>Show 10 entries</item>
+        <item>Show 25 entries</item>
+        <item>Show 50 entries</item>
+    </string-array>
+</resources>

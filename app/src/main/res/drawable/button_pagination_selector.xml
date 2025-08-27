@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Saat tombol sedang ditekan -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#1976D2"/> <!-- biru lebih tua -->
+            <corners android:radius="8dp" />
+            <stroke android:width="1dp" android:color="#0D47A1"/>
+        </shape>
+    </item>
+
+    <!-- Saat tombol dalam kondisi selected (halaman aktif) -->
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#2196F3"/> <!-- biru terang -->
+            <corners android:radius="8dp" />
+            <stroke android:width="1dp" android:color="#0D47A1"/>
+        </shape>
+    </item>
+
+    <!-- Saat tombol normal -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF"/> <!-- putih normal -->
+            <corners android:radius="8dp" />
+            <stroke android:width="1dp" android:color="#BDBDBD"/>
+        </shape>
+    </item>
+
+</selector>

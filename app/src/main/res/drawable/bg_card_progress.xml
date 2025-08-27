@@ -1,0 +1,21 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+<!-- Warna kuning di kiri -->
+<item>
+    <shape android:shape="rectangle">
+        <solid android:color="#FFC107"/>
+        <corners
+            android:topLeftRadius="12dp"
+            android:bottomLeftRadius="12dp" />
+    </shape>
+</item>
+
+<!-- Background putih di atasnya -->
+<item android:left="6dp">
+    <shape android:shape="rectangle">
+        <solid android:color="#FFFFFF"/>
+        <corners android:radius="12dp" />
+    </shape>
+</item>
+
+</layer-list>

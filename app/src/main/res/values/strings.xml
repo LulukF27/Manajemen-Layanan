@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Manajemen_Layanan</string>
+    <string name="home_button_desc">Tombol Home</string>
+    <string name="logo_desc">Logo Diskominfo Kebumen</string>
+    <string name="email_label">Email</string>
+    <string name="email_icon_desc">Ikon Email</string>
+    <string name="email_hint">Masukkan email</string>
+    <string name="password_label">Password</string>
+    <string name="lock_icon_desc">Ikon Kunci</string>
+    <string name="toggle_password_desc">Toggle tampilkan password</string>
+    <string name="password_hint">Masukkan password</string>
+    <string name="forgot_password">Lupa password?</string>
+    <string name="login_button">Log In</string>
+    <string name="no_account">Belum punya akun?</string>
+    <string name="register">Register</string>
+
+    <string name="desc_success">Berhasil</string>
+    <string name="desc_close">Tutup notifikasi</string>
+    <string name="laporan_berhasil">Laporan berhasil diajukan. Pantau status laporan Anda di dashboard.</string>
+
+</resources>

@@ -1,0 +1,18 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_dashboard"
+        android:title="Dashboard"
+        android:icon="@drawable/ic_home"/>
+    <item
+        android:id="@+id/nav_laporan"
+        android:title="Ajukan Laporan"
+        android:icon="@drawable/ic_laporan"/>
+    <item
+        android:id="@+id/nav_manual"
+        android:title="User Manual"
+        android:icon="@drawable/ic_manual"/>
+    <item
+        android:id="@+id/nav_cs"
+        android:title="Customer Service"
+        android:icon="@drawable/ic_cs"/>
+</menu>
