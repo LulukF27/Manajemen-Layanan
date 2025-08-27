@@ -38,10 +38,6 @@ class SetProfileActivity : AppCompatActivity() {
     private lateinit var imgProfile: ImageView
     private lateinit var btnUbahFoto: Button
     private var selectedImageUri: Uri? = null
-    private lateinit var spinnerInstansi: Spinner
-    private lateinit var spinnerKecamatan: Spinner
-    private lateinit var spinnerDesa: Spinner
-    private lateinit var spinnerPemda: Spinner
 
     private lateinit var btnMenu: ImageView
     private lateinit var btnProfile: ImageView
@@ -51,7 +47,7 @@ class SetProfileActivity : AppCompatActivity() {
     private var selectedInstansiName: String? = null
     private var selectedInstansiId: String? = null
     private var selectedKecamatanId: Int? = null
-    private var selectedDesaId: String?? = null
+    private var selectedDesaId: String?= null
     private var jenisInstansi: String? = null
 
     private var listKecamatan: List<KecamatanModel> = listOf()
@@ -91,6 +87,16 @@ class SetProfileActivity : AppCompatActivity() {
         etEmail.setText(email)
         etInstansi.setText(instansi)
         etTelepon.setText(phone)
+
+        etInstansi.apply {
+            isFocusable = false
+            isClickable = true
+            isCursorVisible = false
+            keyListener = null
+            setOnClickListener {
+                showInstansiDialog()
+            }
+        }
 
         btnMenu.setOnClickListener {
             drawerLayout.openDrawer(GravityCompat.START)
@@ -201,6 +207,60 @@ class SetProfileActivity : AppCompatActivity() {
         val btnReset = dialogView.findViewById<Button>(R.id.btnReset)
         val btnSimpan = dialogView.findViewById<Button>(R.id.btnSimpan)
 
+        // Tambahkan intercept supaya Spinner tampilkan dialog search custom
+        fun makeSearchable(spinner: Spinner, dataList: () -> List<String>) {
+            spinner.setOnTouchListener { _, event ->
+                if (event.action == android.view.MotionEvent.ACTION_UP) {
+                    val allItems = dataList()
+                    if (allItems.isEmpty()) return@setOnTouchListener true
+
+                    val searchDialog = AlertDialog.Builder(this).create()
+                    val searchView = LinearLayout(this).apply {
+                        orientation = LinearLayout.VERTICAL
+                        setPadding(20, 20, 20, 20)
+
+                        val etSearch = EditText(context).apply {
+                            hint = "Cari..."
+                        }
+                        val listView = ListView(context).apply {
+                            divider = null
+                            dividerHeight = 0
+                        }
+
+                        addView(etSearch)
+                        addView(listView)
+
+                        val adapter = ArrayAdapter(context, android.R.layout.simple_list_item_1, allItems.toMutableList())
+                        listView.adapter = adapter
+
+                        etSearch.addTextChangedListener(object : android.text.TextWatcher {
+                            override fun afterTextChanged(s: android.text.Editable?) {}
+                            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                                adapter.filter.filter(s)
+                            }
+                        })
+
+                        listView.setOnItemClickListener { _, _, position, _ ->
+                            val selected = adapter.getItem(position)
+                            val index = allItems.indexOf(selected)
+                            spinner.setSelection(index)
+                            searchDialog.dismiss()
+                        }
+                    }
+
+                    searchDialog.setView(searchView)
+                    searchDialog.show()
+                }
+                true
+            }
+        }
+
+        // Pasang search untuk tiap spinner
+        makeSearchable(spinnerKecamatan) { listOf("Pilih Kecamatan") + listKecamatan.map { it.kecamatan_nama } }
+        makeSearchable(spinnerDesa) { listOf("Pilih Desa") + listDesa.map { it.nama_desa } }
+        makeSearchable(spinnerInstansi) { listOf("Pilih Instansi") + listPemda.map { it.pemda_nama } }
+
         btnDesa.setOnClickListener {
             layoutDesa.visibility = View.VISIBLE
             layoutPerda.visibility = View.GONE
@@ -224,8 +284,6 @@ class SetProfileActivity : AppCompatActivity() {
                 it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
             }
         }
-
-
 
         // Listener Spinner Kecamatan
         spinnerKecamatan.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
